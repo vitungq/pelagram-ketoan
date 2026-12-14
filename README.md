@@ -1,8 +1,8 @@
-# Sổ Sạch
+# Pelagram · Sổ sách & thuế cho doanh nghiệp mới
 
-Trang giới thiệu tĩnh cho kiểm tra sổ sách miễn phí và danh sách chờ dịch vụ làm sổ từ 01/03/2027. Không có bước build: HTML, CSS và một file `config.js`. Font Be Vietnam Pro tải từ Google Fonts.
+Trang giới thiệu tĩnh cho kiểm tra độc lập sổ sách và thuế (miễn phí) và danh sách chờ dịch vụ làm sổ từ 01/03/2027, mang thương hiệu Pelagram. Không có bước build: HTML, CSS và một file `config.js`. Token màu, chữ, khoảng cách, bo góc, chuyển động và logo lấy từ bộ nhận diện Pelagram (`brand/04-visual-identity.md`, `brand/07-design-system.md`, `assets/logo/`). Font Newsreader, Inter và IBM Plex Mono tải từ Google Fonts.
 
-Trang chạy tại https://vitungq.github.io/pelagram-ketoan/ (GitHub Pages, nhánh `main`, thư mục gốc).
+Trang chạy tại https://vitungq.github.io/pelagram-ketoan/ (GitHub Pages, nhánh `main`, thư mục gốc). Địa chỉ cũ https://vitungq.github.io/sosach/ đã ngừng (repo đổi tên từ `sosach`; GitHub Pages không chuyển hướng).
 
 ## Đặt email liên hệ
 

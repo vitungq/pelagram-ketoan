@@ -6,7 +6,7 @@ const CONTACT_EMAIL = "[email sắp có]";
 (function () {
   if (!/^[^\s@\[\]]+@[^\s@\[\]]+\.[a-z]{2,}$/i.test(CONTACT_EMAIL)) return;
   document.querySelectorAll("[data-contact]").forEach(function (box) {
-    var subject = box.getAttribute("data-subject") || "Sổ Sạch";
+    var subject = box.getAttribute("data-subject") || "Pelagram";
     var href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject);
     var link = document.createElement("a");
     link.className = "btn";

@@ -53,7 +53,7 @@ async function audit(browser, base, shots) {
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           title: document.title, desc: q('meta[name="description"]')?.content, canonical: q('link[rel="canonical"]')?.href,
           og: q('meta[property="og:image"]')?.content, h1: document.querySelectorAll("h1").length, ld,
-          font: document.fonts.check('700 16px "Be Vietnam Pro"', "Kiểm tra"),
+          font: [["400 17px Inter", "Kiểm tra sổ sách"], ["400 40px Newsreader", "Kiểm tra sổ sách"], ["400 14px \"IBM Plex Mono\"", "0123.456"]].filter(([f, t]) => !document.fonts.check(f, t)).map(([f]) => f),
           ctas: [...document.querySelectorAll("[data-contact]")].map((b) => b.innerHTML.includes("mailto:") ? "mailto" : b.textContent.trim()),
           links: [...document.querySelectorAll("a[href]")].map((a) => a.href).filter((h) => h.startsWith(location.origin)),
         };
@@ -64,7 +64,7 @@ async function audit(browser, base, shots) {
       if (!info.title || !info.desc || !info.canonical || !info.og) problems.push(`${where}: missing title, description, canonical or og:image`);
       if (info.h1 !== 1) problems.push(`${where}: ${info.h1} h1 elements`);
       if (!info.ld.length || info.ld.some((r) => r !== "ok")) problems.push(`${where}: JSON-LD ${info.ld}`);
-      if (!info.font) problems.push(`${where}: Be Vietnam Pro not loaded`);
+      if (info.font.length) problems.push(`${where}: fonts not loaded: ${info.font.join(", ")}`);
       if (!info.ctas.length) problems.push(`${where}: no contact block`);
       info.links.forEach((l) => seen.add(l.split("#")[0]));
       if (info.title.length > 65 || info.desc.length > 160) problems.push(`${where}: title ${info.title.length} or description ${info.desc.length} chars too long`);
