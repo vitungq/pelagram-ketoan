@@ -2,7 +2,7 @@
 
 Trang giới thiệu tĩnh cho kiểm tra sổ sách miễn phí và danh sách chờ dịch vụ làm sổ từ 01/03/2027. Không có bước build: HTML, CSS và một file `config.js`. Font Be Vietnam Pro tải từ Google Fonts.
 
-Trang chạy tại https://vitungq.github.io/sosach/ (GitHub Pages, nhánh `main`, thư mục gốc).
+Trang chạy tại https://vitungq.github.io/pelagram-ketoan/ (GitHub Pages, nhánh `main`, thư mục gốc).
 
 ## Đặt email liên hệ
 
@@ -18,7 +18,7 @@ Khi giá trị chưa phải địa chỉ email, mọi khối liên hệ hiện d
 
 ```
 PLAYWRIGHT=~/.npm/_npx/e41f203b7505f1fb/node_modules/playwright node tools/check.cjs            # bản trong máy
-PLAYWRIGHT=... node tools/check.cjs https://vitungq.github.io/sosach/ /tmp/shots               # bản đang chạy, kèm ảnh chụp
+PLAYWRIGHT=... node tools/check.cjs https://vitungq.github.io/pelagram-ketoan/ /tmp/shots               # bản đang chạy, kèm ảnh chụp
 ```
 
 Script mở từng trang ở độ rộng 1280 và 390 px và báo lỗi khi có cuộn ngang, lỗi console, request hỏng, liên kết nội bộ hỏng, JSON-LD sai, thiếu title, description, canonical, og:image, hoặc title dài quá 65 ký tự, description quá 160 ký tự. Ở bản trong máy, script còn thử thay một email mẫu và kiểm tra các nút thành `mailto:`.

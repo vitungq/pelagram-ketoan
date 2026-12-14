@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vitungq.github.io/sosach/sitemap.xml
+Sitemap: https://vitungq.github.io/pelagram-ketoan/sitemap.xml

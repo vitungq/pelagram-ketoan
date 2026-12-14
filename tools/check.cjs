@@ -1,7 +1,7 @@
 // Renders every page at 1280 and 390 px and fails on horizontal scroll, console errors,
 // failed requests, broken internal links, invalid JSON-LD or missing SEO tags.
 // Usage: PLAYWRIGHT=<path to playwright module> node tools/check.cjs [base-url] [screenshot-dir]
-// With no base URL it serves this folder at http://127.0.0.1:8787/sosach/, like GitHub Pages.
+// With no base URL it serves this folder at http://127.0.0.1:8787/pelagram-ketoan/, like GitHub Pages.
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -21,8 +21,8 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": 
 function serve(emailOverride) {
   return http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
-    if (!p.startsWith("/sosach/")) { res.writeHead(404); return res.end(); }
-    p = path.join(ROOT, p.slice("/sosach/".length));
+    if (!p.startsWith("/pelagram-ketoan/")) { res.writeHead(404); return res.end(); }
+    p = path.join(ROOT, p.slice("/pelagram-ketoan/".length));
     if (p.endsWith(path.sep) || (fs.existsSync(p) && fs.statSync(p).isDirectory())) p = path.join(p, "index.html");
     if (!p.startsWith(ROOT) || !fs.existsSync(p)) { res.writeHead(404, { "content-type": TYPES[".html"] }); return res.end(fs.readFileSync(path.join(ROOT, "404.html"))); }
     let body = fs.readFileSync(p);
@@ -95,11 +95,11 @@ async function audit(browser, base, shots) {
     problems = await audit(browser, baseArg.replace(/\/?$/, "/"), shots);
   } else {
     const plain = serve().listen(8787);
-    problems = await audit(browser, "http://127.0.0.1:8787/sosach/", shots);
+    problems = await audit(browser, "http://127.0.0.1:8787/pelagram-ketoan/", shots);
     plain.close();
     const withEmail = serve("hopthu@example.com").listen(8788);
     const tab = await browser.newPage();
-    await tab.goto("http://127.0.0.1:8788/sosach/", { waitUntil: "networkidle" });
+    await tab.goto("http://127.0.0.1:8788/pelagram-ketoan/", { waitUntil: "networkidle" });
     const hrefs = await tab.$$eval("[data-contact] a.btn", (as) => as.map((a) => a.href));
     if (hrefs.length < 2 || !hrefs.every((h) => h.startsWith("mailto:hopthu@example.com?subject="))) problems.push("email swap did not produce mailto buttons: " + hrefs);
     else console.log(`email swap: ${hrefs.length} mailto buttons, e.g. ${decodeURIComponent(hrefs[0])}`);
